@@ -105,7 +105,7 @@ The agent confirms scope:
 
 ### Step 2 — Run the structured interview
 
-Ask 8-12 questions in this rough order:
+Ask 8-12 questions in this rough order. The first 8 are the canonical spine; questions 9-11 are the specificity-forcers added 2026-06-09 after a smoke-test revealed the original 8 produce Medium-blog vapor for operators who haven't already developed domain vocabulary.
 
 1. **The artifact** — *"What does the agent need to produce when this skill fires? (Email? Document? Decision? Score?)"*
 2. **The inputs** — *"What does the agent need to know going in to do the job well?"*
@@ -115,6 +115,24 @@ Ask 8-12 questions in this rough order:
 6. **The examples** — *"Give me one example of this done well. Now one example of it done badly."*
 7. **The references** — *"Is there a doc, spreadsheet, or rulebook the agent should reach for? Path or link?"*
 8. **The handoff** — *"When the agent is done, what should the operator see? Should it commit, ask, or just return?"*
+
+#### Specificity-forcing questions (Q9-Q11 — added 2026-06-09)
+
+The original 8 questions assume the operator already has domain vocabulary developed. For greenfield domains or less-articulate operators, the answers to Q3 (non-negotiables) and Q5 (pitfalls) tend toward generic SaaS-blog advice ("be transparent," "use clear language," "always be honest"). These three questions force concrete grounding:
+
+9. **The walkthrough** — *"Name a specific [artifact] you produce today in this domain and walk me through the actual math, logic, or decision steps you used."* Forces concrete grounding from operators who would otherwise generalize.
+10. **The learned-from-failure question** — *"What's something you used to do in this domain that you don't anymore? Why did you change it? What did it cost you?"* Surfaces the operator IP that lives in past mistakes — usually the highest-value content in any skill.
+11. **The adversarial blind-spot** — *"What's the dumbest question someone could ask you about this domain that you'd actually get wrong?"* Reveals where the operator's intuition has gaps the skill should call out explicitly.
+
+#### Guardrail 1 — Specificity discipline
+
+When the operator's answer to Q3 (non-negotiables) or Q5 (pitfalls) sounds like generic SaaS-blog advice — *"be transparent," "use clear language," "always be honest," "communicate clearly," "deliver value"* — the agent MUST follow up with:
+
+> *"Name a specific time you broke that rule and what it cost you."*
+
+Concrete failure recollection forces specificity. Generic answers get rejected; the interview pauses and re-asks until a real example surfaces. **Without this guardrail, less-articulate operators produce Medium-blog skills that don't capture real judgment.**
+
+The agent should also apply this discipline to Q1 and Q4 if the answers are abstract. The pattern: *"name a specific time"* is the universal forcing function.
 
 The agent adapts questions to the domain. Pricing skills need different questions than support skills. The list above is the spine.
 
@@ -146,3 +164,8 @@ That's the operator-builder bridge.
 
 - Anthropic's `knowledge-work-plugins` repo at github.com/anthropics/knowledge-work-plugins shows the same architecture organized by department (sales, customer-support, marketing, legal, etc.). Inspect their `sales/skills/` folder for production-grade examples.
 - `publish-blog` in the Celavii_Prod codebase is the canonical "born from a repeated workflow" example — read its SKILL.md for the shape.
+
+## Changelog
+
+- **2026-06-09** — Added Q9-Q11 (specificity-forcing questions) + Guardrail 1 (specificity discipline) to Path B after a smoke-test revealed the original 8 canonical questions produce Medium-blog vapor for operators without developed domain vocabulary. Pattern: *"name a specific time"* is the universal forcing function for concrete grounding.
+- **2026-06-08** — Command scaffolded with two origin paths (workflow crystallization + interview extraction).
