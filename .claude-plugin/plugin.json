@@ -1,0 +1,9 @@
+{
+  "name": "operator-skills-starter",
+  "version": "0.1.0",
+  "description": "Three composable skills plus two commands that teach operators how to package their business expertise as small, layered packets agents can plug into. Fork it, replace the example skills with your own, grow your library.",
+  "author": {
+    "name": "Elioth Fraijo",
+    "url": "https://github.com/efraijo"
+  }
+}
